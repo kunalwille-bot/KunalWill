@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault - Offline Personal Wallet & Docs</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1e40af">
+    <meta name="description" content="Secure offline personal wallet and document storage">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231e40af'%3E%3Cpath d='M6 10v2a6 6 0 1 0 12 0v-2a6 6 0 1 0-12 0zM5 8a7 7 0 1 1 14 0v4a7 7 0 1 1-14 0V8z'/%3E%3Cpath d='M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z'/%3E%3C/svg%3E">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="vault-logo">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 10v2a6 6 0 1 0 12 0v-2a6 6 0 1 0-12 0zM5 8a7 7 0 1 1 14 0v4a7 7 0 1 1-14 0V8z"/>
+                    <path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+            </div>
+            <h1>Vault</h1>
+            <p>Secure Offline Storage</p>
+        </div>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-screen hidden">
+        <div class="auth-container">
+            <div class="vault-logo">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 10v2a6 6 0 1 0 12 0v-2a6 6 0 1 0-12 0zM5 8a7 7 0 1 1 14 0v4a7 7 0 1 1-14 0V8z"/>
+                    <path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+            </div>
+            <h1>Vault</h1>
+            
+            <div id="setup-form" class="auth-form">
+                <h2>Setup Master Passphrase</h2>
+                <p class="security-notice">Choose a strong passphrase. This cannot be recovered if lost.</p>
+                <input type="password" id="setup-passphrase" placeholder="Enter master passphrase" required>
+                <input type="password" id="confirm-passphrase" placeholder="Confirm passphrase" required>
+                <button id="setup-btn" class="btn-primary">Create Vault</button>
+            </div>
+            
+            <div id="unlock-form" class="auth-form hidden">
+                <h2>Unlock Vault</h2>
+                <input type="password" id="unlock-passphrase" placeholder="Enter master passphrase" required>
+                <button id="unlock-btn" class="btn-primary">Unlock</button>
+                <button id="biometric-btn" class="btn-secondary hidden">Use Biometric</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="vault-logo small">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 10v2a6 6 0 1 0 12 0v-2a6 6 0 1 0-12 0zM5 8a7 7 0 1 1 14 0v4a7 7 0 1 1-14 0V8z"/>
+                            <path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                        </svg>
+                    </div>
+                    <h1>Vault</h1>
+                </div>
+                
+                <div class="header-center">
+                    <div class="search-container">
+                        <input type="text" id="global-search" placeholder="Search cards, banks, documents...">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/>
+                        </svg>
+                    </button>
+                    <button id="settings-btn" class="icon-btn" title="Settings">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </button>
+                    <button id="lock-btn" class="icon-btn" title="Lock vault">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+                            <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <button class="nav-btn active" data-section="dashboard">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                Dashboard
+            </button>
+            <button class="nav-btn" data-section="cards">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+                Cards
+            </button>
+            <button class="nav-btn" data-section="banks">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+                Banks
+            </button>
+            <button class="nav-btn" data-section="documents">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Documents
+            </button>
+            <button class="nav-btn" data-section="tags">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                </svg>
+                Tags
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div id="dashboard-section" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Cards</h3>
+                        <div class="dashboard-count" id="cards-count">0</div>
+                        <button class="btn-secondary" data-action="add-card">Add Card</button>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Banks</h3>
+                        <div class="dashboard-count" id="banks-count">0</div>
+                        <button class="btn-secondary" data-action="add-bank">Add Bank</button>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Documents</h3>
+                        <div class="dashboard-count" id="documents-count">0</div>
+                        <button class="btn-secondary" data-action="add-document">Add Document</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cards-section" class="section">
+                <div class="section-header">
+                    <h2>Cards</h2>
+                    <div class="section-actions">
+                        <select id="cards-filter">
+                            <option value="all">All Cards</option>
+                            <option value="visa">Visa</option>
+                            <option value="mastercard">Mastercard</option>
+                            <option value="amex">American Express</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="cards-grid" class="cards-grid"></div>
+            </div>
+
+            <div id="banks-section" class="section">
+                <div class="section-header">
+                    <h2>Banks</h2>
+                </div>
+                <div id="banks-list" class="banks-list"></div>
+            </div>
+
+            <div id="documents-section" class="section">
+                <div class="section-header">
+                    <h2>Documents</h2>
+                    <div class="section-actions">
+                        <select id="documents-filter">
+                            <option value="all">All Documents</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="documents-grid" class="documents-grid"></div>
+            </div>
+
+            <div id="tags-section" class="section">
+                <div class="section-header">
+                    <h2>Tags</h2>
+                </div>
+                <div id="tags-grid" class="tags-grid"></div>
+            </div>
+        </main>
+
+        <!-- Floating Add Button -->
+        <button id="fab" class="fab" title="Add new item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 4v16m8-8H4"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden"></div>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
+<!--
+VAULT - OFFLINE PERSONAL WALLET & DOCS
+
+BUILD INSTRUCTIONS:
+1. This is a vanilla TypeScript/JavaScript PWA - no build step required
+2. Serve files from a local HTTP server (not file://)
+3. For development: python -m http.server 8000 or npx serve
+4. For production: deploy to any static hosting
+
+INSTALL AS PWA:
+1. Open in Chrome/Edge/Safari
+2. Look for "Install" button in address bar
+3. Or use browser menu > "Install Vault"
+4. App will work offline after installation
+
+RECOVERY FROM BACKUP:
+1. Click Settings > Import Backup
+2. Select your .vault backup file
+3. Enter your master passphrase
+4. Confirm to restore all data
+
+SECURITY NOTES:
+- All data is encrypted with AES-GCM
+- Master passphrase is never stored
+- Keep your device encrypted
+- Backup your .vault file safely
+- Use a strong, unique passphrase
+-->

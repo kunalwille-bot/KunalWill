@@ -1,0 +1,70 @@
+{
+  "name": "Vault - Offline Personal Wallet & Docs",
+  "short_name": "Vault",
+  "description": "Secure offline personal wallet and document storage with zero-knowledge encryption",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e40af",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192' fill='%231e40af'%3E%3Crect width='192' height='192' fill='%23ffffff'/%3E%3Cpath d='M48 80v16a48 48 0 1 0 96 0V80a48 48 0 1 0-96 0zM40 64a56 56 0 1 1 112 0v32a56 56 0 1 1-112 0V64z'/%3E%3Cpath d='M96 104a8 8 0 1 0 0-16 8 8 0 0 0 0 16z'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%231e40af'%3E%3Crect width='512' height='512' fill='%23ffffff'/%3E%3Cpath d='M128 213.33v42.67a128 128 0 1 0 256 0v-42.67a128 128 0 1 0-256 0zM106.67 170.67a149.33 149.33 0 1 1 298.66 0v85.33a149.33 149.33 0 1 1-298.66 0v-85.33z'/%3E%3Cpath d='M256 277.33a21.33 21.33 0 1 0 0-42.66 21.33 21.33 0 0 0 0 42.66z'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720' fill='none'%3E%3Crect width='540' height='720' fill='%230f172a'/%3E%3Crect x='20' y='60' width='500' height='80' rx='12' fill='%231e293b'/%3E%3Ctext x='40' y='110' fill='%23f1f5f9' font-family='system-ui' font-size='24' font-weight='600'%3EVault%3C/text%3E%3Crect x='20' y='160' width='500' height='120' rx='12' fill='%231e293b'/%3E%3Ctext x='40' y='190' fill='%23cbd5e1' font-size='16'%3EDashboard%3C/text%3E%3Crect x='40' y='200' width='140' height='60' rx='8' fill='%231e40af'/%3E%3Ctext x='50' y='225' fill='%23ffffff' font-size='14'%3ECards%3C/text%3E%3Ctext x='50' y='245' fill='%23ffffff' font-size='20' font-weight='bold'%3E3%3C/text%3E%3C/svg%3E",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add Card",
+      "short_name": "Add Card",
+      "description": "Quickly add a new payment card",
+      "url": "/?action=add-card",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231e40af'%3E%3Cpath d='M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z'/%3E%3C/svg%3E",
+          "sizes": "24x24",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Add Document",
+      "short_name": "Add Doc",
+      "description": "Upload a new document",
+      "url": "/?action=add-document",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231e40af'%3E%3Cpath d='M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'/%3E%3C/svg%3E",
+          "sizes": "24x24",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}
